@@ -1,0 +1,2199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Massage by Ophelia — Luxury Mobile Massage</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+/* ==============================
+   TOKENS & RESET
+============================== */
+:root {
+  --black:   #0d0d0d;
+  --charcoal:#1a1a1a;
+  --gold:    #c8a96e;
+  --gold-lt: #e2c99a;
+  --gold-dk: #9e7d45;
+  --cream:   #f5f0e8;
+  --cream-dk:#ede5d4;
+  --white:   #ffffff;
+  --gray:    #6b6b6b;
+  --light:   #f9f7f3;
+
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body:    'Jost', sans-serif;
+
+  --radius: 4px;
+  --radius-lg: 12px;
+  --transition: 0.35s cubic-bezier(.4,0,.2,1);
+  --shadow: 0 8px 40px rgba(0,0,0,0.09);
+  --shadow-gold: 0 4px 24px rgba(200,169,110,0.22);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  font-family: var(--font-body);
+  background: var(--white);
+  color: var(--black);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+input, select, textarea, button { font-family: var(--font-body); }
+
+/* ==============================
+   SCROLLBAR
+============================== */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--cream); }
+::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+/* ==============================
+   NAV
+============================== */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  padding: 0 5%;
+  height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(13,13,13,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(200,169,110,0.2);
+  transition: background var(--transition);
+}
+.nav-logo {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: var(--gold-lt);
+}
+.nav-logo span { color: var(--white); }
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+}
+.nav-links a {
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.75);
+  transition: color var(--transition);
+}
+.nav-links a:hover { color: var(--gold-lt); }
+.nav-cta {
+  background: var(--gold);
+  color: var(--black) !important;
+  padding: 0.5rem 1.3rem;
+  border-radius: var(--radius);
+  font-weight: 500;
+  font-size: 0.75rem !important;
+  letter-spacing: 0.1em;
+  transition: background var(--transition), transform var(--transition) !important;
+}
+.nav-cta:hover { background: var(--gold-lt) !important; transform: translateY(-1px); }
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 6px;
+}
+.hamburger span {
+  display: block;
+  width: 24px;
+  height: 1.5px;
+  background: var(--gold-lt);
+  transition: var(--transition);
+}
+.mobile-menu {
+  display: none;
+  position: fixed;
+  top: 68px; left: 0; right: 0;
+  background: rgba(13,13,13,0.97);
+  backdrop-filter: blur(16px);
+  padding: 1.5rem 5%;
+  flex-direction: column;
+  gap: 1.2rem;
+  z-index: 999;
+  border-bottom: 1px solid rgba(200,169,110,0.15);
+}
+.mobile-menu a {
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.8);
+  padding: 0.5rem 0;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  transition: color var(--transition);
+}
+.mobile-menu a:hover { color: var(--gold-lt); }
+.mobile-menu.open { display: flex; }
+
+/* ==============================
+   HERO
+============================== */
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 100px 5% 60px;
+  overflow: hidden;
+  background: var(--black);
+}
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background: 
+    radial-gradient(ellipse 80% 60% at 50% 60%, rgba(200,169,110,0.08) 0%, transparent 70%),
+    linear-gradient(160deg, #0d0d0d 0%, #1a1a1a 50%, #0d0d0d 100%);
+}
+.hero-ornament {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(700px, 90vw);
+  height: min(700px, 90vw);
+  border-radius: 50%;
+  border: 1px solid rgba(200,169,110,0.06);
+  pointer-events: none;
+}
+.hero-ornament::before {
+  content: '';
+  position: absolute;
+  inset: 30px;
+  border-radius: 50%;
+  border: 1px solid rgba(200,169,110,0.04);
+}
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 780px;
+}
+.hero-eyebrow {
+  font-size: 0.72rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1.5rem;
+  opacity: 0;
+  animation: fadeUp 0.9s 0.2s forwards;
+}
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 7vw, 5rem);
+  font-weight: 300;
+  line-height: 1.1;
+  color: var(--white);
+  letter-spacing: -0.01em;
+  margin-bottom: 1.5rem;
+  opacity: 0;
+  animation: fadeUp 0.9s 0.4s forwards;
+}
+.hero-title em {
+  font-style: italic;
+  color: var(--gold-lt);
+}
+.hero-sub {
+  font-size: clamp(0.95rem, 2.2vw, 1.1rem);
+  color: rgba(255,255,255,0.6);
+  max-width: 540px;
+  margin: 0 auto 2.5rem;
+  font-weight: 300;
+  line-height: 1.8;
+  opacity: 0;
+  animation: fadeUp 0.9s 0.6s forwards;
+}
+.hero-actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  opacity: 0;
+  animation: fadeUp 0.9s 0.8s forwards;
+}
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--gold);
+  color: var(--black);
+  padding: 0.9rem 2.2rem;
+  border-radius: var(--radius);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border: none;
+  cursor: pointer;
+  transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+  box-shadow: var(--shadow-gold);
+}
+.btn-primary:hover {
+  background: var(--gold-lt);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(200,169,110,0.4);
+}
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: transparent;
+  color: rgba(255,255,255,0.75);
+  padding: 0.9rem 2.2rem;
+  border-radius: var(--radius);
+  font-size: 0.82rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border: 1px solid rgba(255,255,255,0.2);
+  cursor: pointer;
+  transition: all var(--transition);
+}
+.btn-outline:hover {
+  border-color: var(--gold);
+  color: var(--gold-lt);
+  transform: translateY(-2px);
+}
+.hero-divider {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 80px;
+  background: linear-gradient(to bottom, transparent, var(--white));
+}
+
+/* ==============================
+   SECTION SHARED
+============================== */
+section { padding: 90px 5%; }
+.section-label {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-bottom: 0.75rem;
+}
+.section-label::before, .section-label::after {
+  content: '';
+  height: 1px;
+  flex: 1;
+  background: var(--gold);
+  opacity: 0.35;
+}
+.section-label span {
+  font-size: 0.68rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--gold-dk);
+  white-space: nowrap;
+}
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 300;
+  line-height: 1.15;
+  text-align: center;
+  margin-bottom: 0.5rem;
+}
+.section-title em { font-style: italic; color: var(--gold-dk); }
+.section-sub {
+  text-align: center;
+  color: var(--gray);
+  font-size: 0.95rem;
+  font-weight: 300;
+  max-width: 520px;
+  margin: 0 auto 3.5rem;
+  line-height: 1.8;
+}
+
+/* ==============================
+   ABOUT
+============================== */
+.about { background: var(--light); }
+.about-inner {
+  max-width: 960px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: center;
+}
+.about-visual {
+  position: relative;
+  aspect-ratio: 4/5;
+  background: linear-gradient(135deg, var(--cream-dk) 0%, var(--cream) 100%);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.about-visual-inner {
+  text-align: center;
+  padding: 2rem;
+}
+.about-monogram {
+  font-family: var(--font-display);
+  font-size: 6rem;
+  font-weight: 300;
+  color: var(--gold);
+  opacity: 0.6;
+  line-height: 1;
+  margin-bottom: 0.5rem;
+}
+.about-visual-tag {
+  font-size: 0.72rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold-dk);
+}
+.about-badge {
+  position: absolute;
+  bottom: 1.5rem;
+  right: -1rem;
+  background: var(--black);
+  color: var(--white);
+  padding: 1rem 1.5rem;
+  border-radius: var(--radius);
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+.about-badge-num {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 300;
+  color: var(--gold-lt);
+  line-height: 1;
+}
+.about-badge-label {
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.55);
+  margin-top: 0.2rem;
+}
+.about-text .section-label { justify-content: flex-start; }
+.about-text .section-label::after { display: none; }
+.about-text .section-title { text-align: left; }
+.about-text .section-sub { text-align: left; margin: 0 0 2rem; }
+.about-stats {
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+.about-stat {
+  text-align: center;
+  border-left: 2px solid var(--gold);
+  padding-left: 1rem;
+}
+.about-stat-num {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 300;
+  color: var(--gold-dk);
+  line-height: 1;
+}
+.about-stat-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  color: var(--gray);
+  text-transform: uppercase;
+  margin-top: 0.2rem;
+}
+
+/* ==============================
+   SERVICES
+============================== */
+.services { background: var(--white); }
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.service-card {
+  background: var(--white);
+  border: 1px solid rgba(200,169,110,0.2);
+  border-radius: var(--radius-lg);
+  padding: 2.2rem 1.8rem;
+  position: relative;
+  overflow: hidden;
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+  cursor: pointer;
+}
+.service-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-gold);
+  border-color: var(--gold);
+}
+.service-card.featured {
+  background: var(--black);
+  border-color: var(--gold);
+}
+.service-card.featured .service-name,
+.service-card.featured .service-desc,
+.service-card.featured .service-duration { color: var(--white); }
+.service-card.featured .service-price { color: var(--gold-lt); }
+.service-card.featured .service-icon-wrap { background: rgba(200,169,110,0.15); border-color: rgba(200,169,110,0.3); }
+.service-card.featured .service-icon { color: var(--gold-lt); }
+.service-card-glow {
+  position: absolute;
+  top: -40%;
+  right: -20%;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(200,169,110,0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+.service-icon-wrap {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--cream);
+  border: 1px solid rgba(200,169,110,0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+  transition: background var(--transition);
+}
+.service-icon { font-size: 1.4rem; }
+.service-name {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 400;
+  margin-bottom: 0.3rem;
+  line-height: 1.2;
+}
+.service-duration {
+  font-size: 0.72rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gold-dk);
+  margin-bottom: 0.8rem;
+}
+.service-desc {
+  font-size: 0.875rem;
+  color: var(--gray);
+  line-height: 1.7;
+  font-weight: 300;
+  margin-bottom: 1.5rem;
+}
+.service-price {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 300;
+  color: var(--gold-dk);
+  line-height: 1;
+}
+.service-price sup {
+  font-size: 1rem;
+  vertical-align: super;
+  font-weight: 400;
+}
+.service-book-btn {
+  display: block;
+  width: 100%;
+  margin-top: 1.2rem;
+  background: transparent;
+  border: 1px solid var(--gold);
+  color: var(--gold-dk);
+  padding: 0.65rem;
+  border-radius: var(--radius);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+.service-card:hover .service-book-btn,
+.service-card.featured .service-book-btn {
+  background: var(--gold);
+  color: var(--black);
+}
+
+/* ==============================
+   WHY CHOOSE US
+============================== */
+.why { background: var(--black); color: var(--white); }
+.why .section-title { color: var(--white); }
+.why .section-sub { color: rgba(255,255,255,0.5); }
+.why .section-label span { color: var(--gold); }
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1.5rem;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+.why-item {
+  text-align: center;
+  padding: 2.2rem 1.5rem;
+  border: 1px solid rgba(200,169,110,0.12);
+  border-radius: var(--radius-lg);
+  transition: border-color var(--transition), background var(--transition);
+}
+.why-item:hover {
+  border-color: rgba(200,169,110,0.4);
+  background: rgba(200,169,110,0.04);
+}
+.why-icon {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+.why-title {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 400;
+  color: var(--gold-lt);
+  margin-bottom: 0.5rem;
+}
+.why-desc {
+  font-size: 0.82rem;
+  color: rgba(255,255,255,0.5);
+  font-weight: 300;
+  line-height: 1.7;
+}
+
+/* ==============================
+   BOOKING POLICY
+============================== */
+.policy { background: var(--cream); }
+.policy-inner {
+  max-width: 860px;
+  margin: 0 auto;
+}
+.policy-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1.2rem;
+}
+.policy-item {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.05);
+  border: 1px solid rgba(200,169,110,0.12);
+}
+.policy-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--black);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+.policy-text strong {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.25rem;
+}
+.policy-text span {
+  font-size: 0.82rem;
+  color: var(--gray);
+  font-weight: 300;
+  line-height: 1.6;
+}
+
+/* ==============================
+   BOOKING SECTION
+============================== */
+.booking { background: var(--white); }
+.booking-inner {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* CALENDAR */
+.calendar-wrap {
+  background: var(--light);
+  border: 1px solid rgba(200,169,110,0.2);
+  border-radius: var(--radius-lg);
+  padding: 1.8rem;
+  margin-bottom: 2rem;
+}
+.calendar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+}
+.cal-month-label {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 400;
+  color: var(--black);
+}
+.cal-nav {
+  display: flex;
+  gap: 0.5rem;
+}
+.cal-nav-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(200,169,110,0.3);
+  background: var(--white);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  transition: all var(--transition);
+  color: var(--black);
+}
+.cal-nav-btn:hover { background: var(--gold); border-color: var(--gold); color: var(--white); }
+.cal-days-header {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  margin-bottom: 6px;
+}
+.cal-day-label {
+  text-align: center;
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gray);
+  padding: 0.4rem 0;
+}
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+.cal-cell {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius);
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all var(--transition);
+  border: 1px solid transparent;
+  min-width: 0;
+}
+.cal-cell.empty { cursor: default; }
+.cal-cell.past { color: #ccc; cursor: not-allowed; }
+.cal-cell.unavailable { color: #ccc; cursor: not-allowed; text-decoration: line-through; }
+.cal-cell.available {
+  background: var(--white);
+  color: var(--black);
+  font-weight: 500;
+  border-color: rgba(200,169,110,0.2);
+}
+.cal-cell.available:hover {
+  background: var(--gold);
+  color: var(--white);
+  border-color: var(--gold);
+  transform: scale(1.08);
+}
+.cal-cell.selected {
+  background: var(--black);
+  color: var(--gold-lt);
+  border-color: var(--gold);
+  font-weight: 600;
+}
+.cal-cell.today { border-color: var(--gold); }
+
+/* TIME SLOTS */
+.time-slots-wrap {
+  background: var(--light);
+  border: 1px solid rgba(200,169,110,0.2);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem 1.8rem;
+  margin-bottom: 2rem;
+}
+.time-slots-label {
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gold-dk);
+  margin-bottom: 1rem;
+}
+.time-slots-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  gap: 0.6rem;
+}
+.time-slot {
+  padding: 0.7rem 0.5rem;
+  text-align: center;
+  border: 1px solid rgba(200,169,110,0.25);
+  border-radius: var(--radius);
+  background: var(--white);
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition);
+  color: var(--black);
+}
+.time-slot:hover {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--white);
+  transform: scale(1.03);
+}
+.time-slot.selected {
+  background: var(--black);
+  border-color: var(--gold);
+  color: var(--gold-lt);
+  font-weight: 600;
+}
+
+/* FORM */
+.booking-form {
+  background: var(--white);
+  border: 1px solid rgba(200,169,110,0.2);
+  border-radius: var(--radius-lg);
+  padding: 2.2rem;
+  box-shadow: var(--shadow);
+}
+.form-section-title {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 400;
+  color: var(--black);
+  margin-bottom: 1.2rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid rgba(200,169,110,0.2);
+}
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.form-row.single { grid-template-columns: 1fr; }
+.form-row.triple { grid-template-columns: 1fr 1fr 1fr; }
+.form-group { display: flex; flex-direction: column; gap: 0.35rem; }
+.form-group label {
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold-dk);
+  font-weight: 500;
+}
+.form-group input,
+.form-group select,
+.form-group textarea {
+  border: 1px solid rgba(200,169,110,0.25);
+  border-radius: var(--radius);
+  padding: 0.75rem 1rem;
+  font-size: 0.9rem;
+  background: var(--light);
+  color: var(--black);
+  outline: none;
+  transition: border-color var(--transition), box-shadow var(--transition);
+  width: 100%;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(200,169,110,0.12);
+  background: var(--white);
+}
+.form-group textarea { resize: vertical; min-height: 90px; }
+.form-group select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%239e7d45' d='M8 11L3 6h10z'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 0.8rem center; background-size: 16px; padding-right: 2.5rem; }
+
+.form-divider { height: 1px; background: rgba(200,169,110,0.12); margin: 1.8rem 0; }
+
+.booking-summary-pre {
+  background: var(--cream);
+  border-radius: var(--radius);
+  padding: 1.2rem 1.5rem;
+  margin-bottom: 1.5rem;
+  border-left: 3px solid var(--gold);
+  font-size: 0.85rem;
+  line-height: 1.9;
+  color: var(--charcoal);
+  display: none;
+}
+.booking-summary-pre.active { display: block; }
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.summary-row strong { color: var(--gold-dk); font-weight: 600; }
+
+.submit-btn {
+  width: 100%;
+  padding: 1rem;
+  background: var(--gold);
+  color: var(--black);
+  border: none;
+  border-radius: var(--radius);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all var(--transition);
+  box-shadow: var(--shadow-gold);
+}
+.submit-btn:hover {
+  background: var(--gold-lt);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(200,169,110,0.4);
+}
+
+/* ==============================
+   PAYMENT PAGE (OVERLAY)
+============================== */
+.overlay-page {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: rgba(13,13,13,0.95);
+  backdrop-filter: blur(10px);
+  align-items: center;
+  justify-content: center;
+  padding: 5%;
+  overflow-y: auto;
+}
+.overlay-page.active { display: flex; }
+.overlay-card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.8rem, 5vw, 3rem);
+  max-width: 560px;
+  width: 100%;
+  position: relative;
+  box-shadow: 0 32px 80px rgba(0,0,0,0.4);
+}
+.overlay-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(200,169,110,0.3);
+  background: var(--light);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  color: var(--gray);
+  transition: all var(--transition);
+}
+.overlay-close:hover { background: var(--gold); color: var(--white); }
+.overlay-logo {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  color: var(--gold-dk);
+  margin-bottom: 0.5rem;
+  font-weight: 400;
+}
+.overlay-title {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 300;
+  margin-bottom: 0.5rem;
+}
+.overlay-notice {
+  font-size: 0.85rem;
+  color: var(--gray);
+  font-weight: 300;
+  line-height: 1.7;
+  margin-bottom: 1.8rem;
+  padding: 1rem;
+  background: var(--cream);
+  border-radius: var(--radius);
+  border-left: 3px solid var(--gold);
+}
+.payment-summary {
+  background: var(--light);
+  border-radius: var(--radius);
+  padding: 1.2rem;
+  margin-bottom: 1.8rem;
+  font-size: 0.85rem;
+  line-height: 2;
+}
+.payment-summary-title {
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gold-dk);
+  margin-bottom: 0.8rem;
+  font-weight: 500;
+}
+.pay-row { display: flex; justify-content: space-between; }
+.pay-row.total {
+  border-top: 1px solid rgba(200,169,110,0.25);
+  margin-top: 0.5rem;
+  padding-top: 0.5rem;
+  font-weight: 600;
+}
+.pay-row.total span:last-child {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  color: var(--gold-dk);
+}
+.payment-options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+.pay-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  padding: 1rem 1.5rem;
+  border-radius: var(--radius);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  border: none;
+  transition: all var(--transition);
+  text-decoration: none;
+  width: 100%;
+}
+.pay-whatsapp {
+  background: #25D366;
+  color: var(--white);
+  box-shadow: 0 4px 16px rgba(37,211,102,0.3);
+}
+.pay-whatsapp:hover { background: #1fb958; transform: translateY(-2px); }
+.pay-email {
+  background: var(--black);
+  color: var(--white);
+}
+.pay-email:hover { background: var(--charcoal); transform: translateY(-2px); }
+.pay-icon { font-size: 1.2rem; }
+
+/* CONFIRMATION */
+.confirm-icon {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dk) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  margin: 0 auto 1.5rem;
+}
+.confirm-title {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 300;
+  text-align: center;
+  margin-bottom: 0.75rem;
+}
+.confirm-text {
+  font-size: 0.88rem;
+  color: var(--gray);
+  text-align: center;
+  line-height: 1.8;
+  font-weight: 300;
+  margin-bottom: 2rem;
+}
+.confirm-back {
+  display: block;
+  width: 100%;
+  text-align: center;
+  padding: 1rem;
+  background: var(--gold);
+  color: var(--black);
+  border-radius: var(--radius);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border: none;
+  transition: all var(--transition);
+}
+.confirm-back:hover { background: var(--gold-lt); transform: translateY(-2px); }
+
+/* ==============================
+   TESTIMONIALS
+============================== */
+.testimonials { background: var(--cream); }
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.testimonial-card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+  border: 1px solid rgba(200,169,110,0.1);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+.testimonial-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-gold);
+}
+.stars {
+  color: var(--gold);
+  font-size: 0.9rem;
+  letter-spacing: 0.1em;
+  margin-bottom: 1rem;
+}
+.testimonial-text {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 300;
+  font-style: italic;
+  line-height: 1.7;
+  color: var(--charcoal);
+  margin-bottom: 1.5rem;
+}
+.testimonial-author {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+.author-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold) 0%, var(--cream-dk) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--white);
+  flex-shrink: 0;
+}
+.author-name {
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--black);
+}
+.author-detail {
+  font-size: 0.75rem;
+  color: var(--gray);
+  font-weight: 300;
+}
+
+/* ==============================
+   FAQ
+============================== */
+.faq { background: var(--white); }
+.faq-inner {
+  max-width: 720px;
+  margin: 0 auto;
+}
+.faq-item {
+  border-bottom: 1px solid rgba(200,169,110,0.2);
+}
+.faq-question {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.3rem 0;
+  cursor: pointer;
+  gap: 1rem;
+  transition: color var(--transition);
+}
+.faq-question:hover { color: var(--gold-dk); }
+.faq-q-text {
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+.faq-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid rgba(200,169,110,0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  color: var(--gold-dk);
+  flex-shrink: 0;
+  transition: all var(--transition);
+  font-weight: 300;
+  line-height: 1;
+}
+.faq-item.open .faq-icon {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--white);
+  transform: rotate(45deg);
+}
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s cubic-bezier(.4,0,.2,1);
+}
+.faq-answer-inner {
+  padding: 0 0 1.3rem;
+  font-size: 0.88rem;
+  color: var(--gray);
+  font-weight: 300;
+  line-height: 1.8;
+}
+.faq-item.open .faq-answer { max-height: 300px; }
+
+/* ==============================
+   FOOTER
+============================== */
+footer {
+  background: var(--black);
+  color: var(--white);
+  padding: 60px 5% 30px;
+}
+.footer-inner {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+.footer-top {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  gap: 3rem;
+  padding-bottom: 3rem;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  margin-bottom: 2rem;
+}
+.footer-brand-name {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 300;
+  color: var(--gold-lt);
+  margin-bottom: 0.8rem;
+}
+.footer-brand-desc {
+  font-size: 0.82rem;
+  color: rgba(255,255,255,0.45);
+  font-weight: 300;
+  line-height: 1.8;
+  margin-bottom: 1.5rem;
+}
+.footer-social {
+  display: flex;
+  gap: 0.7rem;
+}
+.social-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.5);
+  transition: all var(--transition);
+  cursor: pointer;
+}
+.social-btn:hover {
+  border-color: var(--gold);
+  color: var(--gold-lt);
+  background: rgba(200,169,110,0.08);
+}
+.footer-col-title {
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1.2rem;
+  font-weight: 500;
+}
+.footer-links { display: flex; flex-direction: column; gap: 0.6rem; }
+.footer-links a {
+  font-size: 0.82rem;
+  color: rgba(255,255,255,0.5);
+  font-weight: 300;
+  transition: color var(--transition);
+}
+.footer-links a:hover { color: var(--gold-lt); }
+.footer-contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  margin-bottom: 0.8rem;
+}
+.footer-contact-icon {
+  font-size: 0.9rem;
+  color: var(--gold);
+  margin-top: 0.1rem;
+  flex-shrink: 0;
+}
+.footer-contact-text {
+  font-size: 0.82rem;
+  color: rgba(255,255,255,0.5);
+  font-weight: 300;
+  line-height: 1.6;
+}
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.footer-copy {
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.25);
+  font-weight: 300;
+}
+.footer-gold-line {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  margin-bottom: 2rem;
+  opacity: 0.3;
+}
+
+/* ==============================
+   ANIMATIONS
+============================== */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==============================
+   RESPONSIVE
+============================== */
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+
+  section { padding: 65px 5%; }
+
+  .about-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+  .about-visual { aspect-ratio: 3/2; }
+  .about-badge { right: 1rem; }
+
+  .form-row { grid-template-columns: 1fr; }
+  .form-row.triple { grid-template-columns: 1fr; }
+
+  .footer-top { grid-template-columns: 1fr; gap: 2rem; }
+  .footer-bottom { flex-direction: column; text-align: center; }
+}
+@media (max-width: 480px) {
+  .hero-actions { flex-direction: column; align-items: center; }
+  .btn-primary, .btn-outline { width: 100%; justify-content: center; }
+  .services-grid { grid-template-columns: 1fr; }
+  .why-grid { grid-template-columns: 1fr 1fr; }
+  .testimonials-grid { grid-template-columns: 1fr; }
+  .time-slots-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* ==============================
+   TOAST
+============================== */
+.toast {
+  position: fixed;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%) translateY(100px);
+  background: var(--black);
+  color: var(--white);
+  padding: 0.9rem 1.8rem;
+  border-radius: var(--radius);
+  font-size: 0.85rem;
+  font-weight: 400;
+  border: 1px solid rgba(200,169,110,0.3);
+  z-index: 9999;
+  transition: transform 0.4s cubic-bezier(.4,0,.2,1);
+  pointer-events: none;
+}
+.toast.show { transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- ========== NAV ========== -->
+<nav id="navbar">
+  <div class="nav-logo"><span>Massage</span> by Ophelia</div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#booking">Book</a>
+    <a href="#testimonials">Reviews</a>
+    <a href="#booking" class="nav-cta">Book Now</a>
+  </div>
+  <div class="hamburger" onclick="toggleMenu()" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" onclick="toggleMenu()">About</a>
+  <a href="#services" onclick="toggleMenu()">Services</a>
+  <a href="#why" onclick="toggleMenu()">Why Us</a>
+  <a href="#booking" onclick="toggleMenu()">Book</a>
+  <a href="#testimonials" onclick="toggleMenu()">Reviews</a>
+  <a href="#faq" onclick="toggleMenu()">FAQ</a>
+</div>
+
+<!-- ========== HERO ========== -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-ornament"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Premium Mobile Massage Therapy</p>
+    <h1 class="hero-title">Luxury Mobile Massage<br><em>Delivered To Your Door</em></h1>
+    <p class="hero-sub">Professional in-home massage services designed to help you relax, recover, and feel your best — in the comfort of your own space.</p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="scrollToBooking()">✦ Book Your Session</button>
+      <a href="#services" class="btn-outline">View Services</a>
+    </div>
+  </div>
+  <div class="hero-divider"></div>
+</section>
+
+<!-- ========== ABOUT ========== -->
+<section class="about" id="about">
+  <div class="about-inner">
+    <div class="about-visual">
+      <div class="about-visual-inner">
+        <div class="about-monogram">O</div>
+        <div class="about-visual-tag">Massage by Ophelia</div>
+      </div>
+      <div class="about-badge">
+        <div class="about-badge-num">5★</div>
+        <div class="about-badge-label">Rated Service</div>
+      </div>
+    </div>
+    <div class="about-text reveal">
+      <div class="section-label"><span>About Us</span></div>
+      <h2 class="section-title">Wellness That Comes <em>To You</em></h2>
+      <p class="section-sub">Massage by Ophelia provides premium mobile massage services, bringing relaxation, recovery, and wellness directly to your home, hotel, or preferred location. Every session is thoughtfully tailored to your individual needs — your comfort, your schedule, your sanctuary.</p>
+      <div class="about-stats">
+        <div class="about-stat">
+          <div class="about-stat-num">200+</div>
+          <div class="about-stat-label">Sessions</div>
+        </div>
+        <div class="about-stat">
+          <div class="about-stat-num">5</div>
+          <div class="about-stat-label">Services</div>
+        </div>
+        <div class="about-stat">
+          <div class="about-stat-num">100%</div>
+          <div class="about-stat-label">Mobile</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SERVICES ========== -->
+<section class="services" id="services">
+  <div class="section-label"><span>Our Services</span></div>
+  <h2 class="section-title">Choose Your <em>Treatment</em></h2>
+  <p class="section-sub">Every service is performed by a licensed professional using premium oils and techniques tailored to your needs.</p>
+
+  <div class="services-grid">
+    <div class="service-card reveal" onclick="selectService('Relaxation Massage', 100, '60 Minutes')">
+      <div class="service-card-glow"></div>
+      <div class="service-icon-wrap"><span class="service-icon">🌿</span></div>
+      <div class="service-name">Relaxation Massage</div>
+      <div class="service-duration">60 Minutes</div>
+      <p class="service-desc">A calming, full-body experience with gentle strokes designed to ease tension, quiet the mind, and restore inner balance.</p>
+      <div class="service-price"><sup>$</sup>100</div>
+      <button class="service-book-btn">Book This Session</button>
+    </div>
+
+    <div class="service-card reveal" onclick="selectService('Swedish Massage', 150, '90 Minutes')">
+      <div class="service-card-glow"></div>
+      <div class="service-icon-wrap"><span class="service-icon">💆</span></div>
+      <div class="service-name">Swedish Massage</div>
+      <div class="service-duration">90 Minutes</div>
+      <p class="service-desc">Classic Swedish techniques targeting circulation and muscle relaxation. Perfect for unwinding and improving overall wellbeing.</p>
+      <div class="service-price"><sup>$</sup>150</div>
+      <button class="service-book-btn">Book This Session</button>
+    </div>
+
+    <div class="service-card reveal" onclick="selectService('Deep Tissue Massage', 180, '90 Minutes')">
+      <div class="service-card-glow"></div>
+      <div class="service-icon-wrap"><span class="service-icon">💪</span></div>
+      <div class="service-name">Deep Tissue Massage</div>
+      <div class="service-duration">90 Minutes</div>
+      <p class="service-desc">Targeted pressure on deeper muscle layers to release chronic tension, knots, and persistent pain patterns throughout the body.</p>
+      <div class="service-price"><sup>$</sup>180</div>
+      <button class="service-book-btn">Book This Session</button>
+    </div>
+
+    <div class="service-card reveal" onclick="selectService('Sports Recovery Massage', 220, '120 Minutes')">
+      <div class="service-card-glow"></div>
+      <div class="service-icon-wrap"><span class="service-icon">🏃</span></div>
+      <div class="service-name">Sports Recovery Massage</div>
+      <div class="service-duration">120 Minutes</div>
+      <p class="service-desc">Designed for active individuals, this session accelerates recovery, reduces soreness, and enhances performance and flexibility.</p>
+      <div class="service-price"><sup>$</sup>220</div>
+      <button class="service-book-btn">Book This Session</button>
+    </div>
+
+    <div class="service-card featured reveal" onclick="selectService('Signature Luxury Massage', 250, '120 Minutes')">
+      <div class="service-card-glow"></div>
+      <div class="service-icon-wrap"><span class="service-icon">✨</span></div>
+      <div class="service-name">Signature Luxury Massage</div>
+      <div class="service-duration">120 Minutes · Signature</div>
+      <p class="service-desc">Our most indulgent offering — a bespoke full-body treatment combining premium techniques, aromatherapy, and deep personalization.</p>
+      <div class="service-price"><sup>$</sup>250</div>
+      <button class="service-book-btn">Book This Session</button>
+    </div>
+  </div>
+</section>
+
+<!-- ========== WHY CHOOSE US ========== -->
+<section class="why" id="why">
+  <div class="section-label"><span>Why Choose Ophelia</span></div>
+  <h2 class="section-title" style="color:#fff">Everything You <em>Deserve</em></h2>
+  <p class="section-sub">Professional care, premium experience, complete comfort — every time.</p>
+
+  <div class="why-grid">
+    <div class="why-item reveal">
+      <div class="why-icon">🎓</div>
+      <div class="why-title">Licensed Professional</div>
+      <p class="why-desc">Fully certified and trained in multiple therapeutic massage modalities.</p>
+    </div>
+    <div class="why-item reveal">
+      <div class="why-icon">🚗</div>
+      <div class="why-title">Mobile Convenience</div>
+      <p class="why-desc">No travel, no waiting rooms. We come directly to your location.</p>
+    </div>
+    <div class="why-item reveal">
+      <div class="why-icon">🔒</div>
+      <div class="why-title">Private & Comfortable</div>
+      <p class="why-desc">Enjoy complete privacy and comfort in your own familiar space.</p>
+    </div>
+    <div class="why-item reveal">
+      <div class="why-icon">🎯</div>
+      <div class="why-title">Personalized Treatment</div>
+      <p class="why-desc">Every session is customized to address your specific needs and preferences.</p>
+    </div>
+    <div class="why-item reveal">
+      <div class="why-icon">⭐</div>
+      <div class="why-title">Reliable Service</div>
+      <p class="why-desc">Punctual, professional, and consistently excellent from first contact to final stroke.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== BOOKING POLICY ========== -->
+<section class="policy" id="policy">
+  <div class="policy-inner">
+    <div class="section-label"><span>Booking Policy</span></div>
+    <h2 class="section-title">Before You <em>Book</em></h2>
+    <p class="section-sub">Please review our booking guidelines to ensure a smooth and comfortable experience.</p>
+
+    <div class="policy-grid reveal">
+      <div class="policy-item">
+        <div class="policy-icon">💳</div>
+        <div class="policy-text">
+          <strong>Payment First</strong>
+          <span>Payment is required before your appointment is confirmed and secured.</span>
+        </div>
+      </div>
+      <div class="policy-item">
+        <div class="policy-icon">⚡</div>
+        <div class="policy-text">
+          <strong>Same-Day Bookings</strong>
+          <span>Same-day appointments are subject to availability. Contact us directly to check.</span>
+        </div>
+      </div>
+      <div class="policy-item">
+        <div class="policy-icon">🏠</div>
+        <div class="policy-text">
+          <strong>Mobile Service Only</strong>
+          <span>We come to you — homes, hotels, offices, and private residences all welcome.</span>
+        </div>
+      </div>
+      <div class="policy-item">
+        <div class="policy-icon">📍</div>
+        <div class="policy-text">
+          <strong>Accurate Location</strong>
+          <span>Please provide your full and accurate address when booking your session.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== BOOKING ========== -->
+<section class="booking" id="booking">
+  <div class="booking-inner">
+    <div class="section-label"><span>Book a Session</span></div>
+    <h2 class="section-title">Reserve Your <em>Appointment</em></h2>
+    <p class="section-sub">Select your preferred date, time, and service — we'll take it from there.</p>
+
+    <!-- CALENDAR -->
+    <div class="calendar-wrap reveal">
+      <div class="calendar-header">
+        <div class="cal-month-label" id="calMonthLabel">June 2026</div>
+        <div class="cal-nav">
+          <button class="cal-nav-btn" onclick="changeMonth(-1)">‹</button>
+          <button class="cal-nav-btn" onclick="changeMonth(1)">›</button>
+        </div>
+      </div>
+      <div class="cal-days-header">
+        <div class="cal-day-label">Sun</div>
+        <div class="cal-day-label">Mon</div>
+        <div class="cal-day-label">Tue</div>
+        <div class="cal-day-label">Wed</div>
+        <div class="cal-day-label">Thu</div>
+        <div class="cal-day-label">Fri</div>
+        <div class="cal-day-label">Sat</div>
+      </div>
+      <div class="cal-grid" id="calGrid"></div>
+    </div>
+
+    <!-- TIME SLOTS -->
+    <div class="time-slots-wrap reveal">
+      <div class="time-slots-label">Select a Time Slot</div>
+      <div class="time-slots-grid" id="timeSlotsGrid">
+        <div class="time-slot" onclick="selectTime('10:00 AM')">10:00 AM</div>
+        <div class="time-slot" onclick="selectTime('12:00 PM')">12:00 PM</div>
+        <div class="time-slot" onclick="selectTime('2:00 PM')">2:00 PM</div>
+        <div class="time-slot" onclick="selectTime('4:00 PM')">4:00 PM</div>
+        <div class="time-slot" onclick="selectTime('6:00 PM')">6:00 PM</div>
+        <div class="time-slot" onclick="selectTime('8:00 PM')">8:00 PM</div>
+      </div>
+    </div>
+
+    <!-- BOOKING FORM -->
+    <div class="booking-form reveal">
+      <div class="form-section-title">Your Information</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Full Name *</label>
+          <input type="text" id="fName" placeholder="Your full name"/>
+        </div>
+        <div class="form-group">
+          <label>Phone Number *</label>
+          <input type="tel" id="fPhone" placeholder="+1 (555) 000-0000"/>
+        </div>
+      </div>
+      <div class="form-row single">
+        <div class="form-group">
+          <label>Email Address *</label>
+          <input type="email" id="fEmail" placeholder="you@example.com"/>
+        </div>
+      </div>
+
+      <div class="form-divider"></div>
+      <div class="form-section-title">Service & Location</div>
+
+      <div class="form-row single">
+        <div class="form-group">
+          <label>Massage Type *</label>
+          <select id="fService" onchange="updateSummary()">
+            <option value="">— Select a service —</option>
+            <option value="Relaxation Massage|100|60 Minutes">Relaxation Massage — 60 min — $100</option>
+            <option value="Swedish Massage|150|90 Minutes">Swedish Massage — 90 min — $150</option>
+            <option value="Deep Tissue Massage|180|90 Minutes">Deep Tissue Massage — 90 min — $180</option>
+            <option value="Sports Recovery Massage|220|120 Minutes">Sports Recovery Massage — 120 min — $220</option>
+            <option value="Signature Luxury Massage|250|120 Minutes">Signature Luxury Massage — 120 min — $250</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row single">
+        <div class="form-group">
+          <label>Home / Hotel Address *</label>
+          <input type="text" id="fAddress" placeholder="Street address, apt/suite/room"/>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>City *</label>
+          <input type="text" id="fCity" placeholder="City"/>
+        </div>
+        <div class="form-group">
+          <label>Zip Code *</label>
+          <input type="text" id="fZip" placeholder="12345"/>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Preferred Date *</label>
+          <input type="text" id="fDate" placeholder="Select from calendar" readonly style="cursor:pointer;" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})"/>
+        </div>
+        <div class="form-group">
+          <label>Preferred Time *</label>
+          <input type="text" id="fTime" placeholder="Select from time slots" readonly style="cursor:pointer;"/>
+        </div>
+      </div>
+      <div class="form-row single">
+        <div class="form-group">
+          <label>Special Notes</label>
+          <textarea id="fNotes" placeholder="Allergies, areas of focus, health conditions, preferences…"></textarea>
+        </div>
+      </div>
+
+      <div class="form-divider"></div>
+
+      <!-- Summary -->
+      <div class="booking-summary-pre" id="bookingSummary">
+        <div class="summary-row"><span>Service:</span><strong id="sumService">—</strong></div>
+        <div class="summary-row"><span>Duration:</span><strong id="sumDuration">—</strong></div>
+        <div class="summary-row"><span>Date:</span><strong id="sumDate">—</strong></div>
+        <div class="summary-row"><span>Time:</span><strong id="sumTime">—</strong></div>
+        <div class="summary-row"><span>Location:</span><strong id="sumAddress">—</strong></div>
+        <div class="summary-row"><span>Total:</span><strong id="sumTotal" style="font-family:var(--font-display);font-size:1.15rem;">—</strong></div>
+      </div>
+
+      <button class="submit-btn" onclick="proceedToPayment()">Proceed To Payment →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ========== PAYMENT OVERLAY ========== -->
+<div class="overlay-page" id="paymentPage">
+  <div class="overlay-card">
+    <button class="overlay-close" onclick="closeOverlay('paymentPage')">✕</button>
+    <div class="overlay-logo">Massage by Ophelia</div>
+    <h2 class="overlay-title">Complete Payment</h2>
+    <div class="overlay-notice">Your appointment will be confirmed once payment has been received. Please use one of the options below to send your payment details.</div>
+
+    <div class="payment-summary">
+      <div class="payment-summary-title">Booking Summary</div>
+      <div class="pay-row"><span>Client</span><span id="pName">—</span></div>
+      <div class="pay-row"><span>Service</span><span id="pService">—</span></div>
+      <div class="pay-row"><span>Date &amp; Time</span><span id="pDateTime">—</span></div>
+      <div class="pay-row"><span>Location</span><span id="pAddress">—</span></div>
+      <div class="pay-row total"><span>Total Due</span><span id="pTotal">—</span></div>
+    </div>
+
+    <div class="payment-options">
+      <a id="waBtn" href="#" class="pay-btn pay-whatsapp" target="_blank" onclick="openConfirm()">
+        <span class="pay-icon">💬</span> Pay via WhatsApp
+      </a>
+      <a id="emailBtn" href="#" class="pay-btn pay-email" onclick="openConfirm()">
+        <span class="pay-icon">✉️</span> Pay via Email
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- ========== CONFIRMATION OVERLAY ========== -->
+<div class="overlay-page" id="confirmPage">
+  <div class="overlay-card" style="text-align:center;">
+    <div class="confirm-icon">✓</div>
+    <h2 class="confirm-title">Request Received</h2>
+    <p class="confirm-text">Thank you for booking with Massage by Ophelia.<br>Your appointment is pending confirmation and will be secured once payment has been received. We'll be in touch shortly to confirm your session.</p>
+    <button class="confirm-back" onclick="closeAllOverlays()">Return to Home</button>
+  </div>
+</div>
+
+<!-- ========== TESTIMONIALS ========== -->
+<section class="testimonials" id="testimonials">
+  <div class="section-label"><span>Client Reviews</span></div>
+  <h2 class="section-title">What Clients <em>Say</em></h2>
+  <p class="section-sub">Real experiences from real clients who chose to bring wellness home.</p>
+
+  <div class="testimonials-grid">
+    <div class="testimonial-card reveal">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">"Ophelia is simply phenomenal. I had a deep tissue session after weeks of back pain and left feeling like a completely different person. The fact that she came to my home made it even more special."</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">M</div>
+        <div>
+          <div class="author-name">Marcus T.</div>
+          <div class="author-detail">Deep Tissue Massage</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial-card reveal">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">"I booked the Signature Luxury Massage for my birthday and it was the most relaxing experience I've ever had. Ophelia is professional, warm, and incredibly skilled. Truly 5 stars."</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">A</div>
+        <div>
+          <div class="author-name">Aaliyah R.</div>
+          <div class="author-detail">Signature Luxury Massage</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial-card reveal">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">"As someone who travels frequently for work, having a professional massage at my hotel was a game changer. Ophelia was punctual, prepared, and the quality was spa-level."</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">D</div>
+        <div>
+          <div class="author-name">David K.</div>
+          <div class="author-detail">Swedish Massage</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial-card reveal">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">"After my marathon, I booked the Sports Recovery session and I can't believe how fast I bounced back. The whole experience was seamless from booking to the last minute of the massage."</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">J</div>
+        <div>
+          <div class="author-name">Jordan M.</div>
+          <div class="author-detail">Sports Recovery Massage</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial-card reveal">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">"I was nervous booking for the first time but Ophelia made me feel completely at ease. The session was calm, professional, and exactly what I needed. I've since booked three more times."</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">S</div>
+        <div>
+          <div class="author-name">Simone L.</div>
+          <div class="author-detail">Relaxation Massage</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial-card reveal">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">"I gifted my mom the Signature Massage for Mother's Day and she said it was the best gift she's ever received. Ophelia was so kind and attentive. We will absolutely be booking again."</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">N</div>
+        <div>
+          <div class="author-name">Nicole F.</div>
+          <div class="author-detail">Signature Luxury Massage</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FAQ ========== -->
+<section class="faq" id="faq">
+  <div class="faq-inner">
+    <div class="section-label"><span>FAQ</span></div>
+    <h2 class="section-title">Common <em>Questions</em></h2>
+    <p class="section-sub">Everything you need to know before your first session.</p>
+
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        <span class="faq-q-text">How do mobile appointments work?</span>
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">Once you complete your booking and payment, Ophelia will arrive at your specified location at the scheduled time, bringing all necessary equipment including a professional massage table, fresh linens, and premium oils. All you need to do is prepare a clear, private space and relax.</div>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        <span class="faq-q-text">Is payment required before the session?</span>
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">Yes. Full payment is required to confirm and secure your appointment. This ensures mutual commitment and allows us to prepare fully for your session. Payment instructions are provided during the booking process via WhatsApp or email.</div>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        <span class="faq-q-text">What areas do you serve?</span>
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">We provide mobile massage services across a wide local area. Clients must provide their full address when booking. We service homes, hotel rooms, offices, and private residences. If you're unsure whether your location is within range, please reach out via WhatsApp or email before booking.</div>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        <span class="faq-q-text">What should I prepare before my appointment?</span>
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">Ensure you have a clean, private space large enough for a massage table. Showering beforehand is recommended. Avoid eating a heavy meal for at least an hour before your session. Have comfortable clothing available for after the massage. There's nothing else to prepare — we bring everything needed.</div>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        <span class="faq-q-text">Can I book for same-day service?</span>
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">Same-day bookings are subject to availability. We recommend booking at least 24–48 hours in advance to guarantee your preferred time slot. For same-day inquiries, please contact us directly via WhatsApp for the fastest response.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-gold-line"></div>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-brand-name">Massage by Ophelia</div>
+        <p class="footer-brand-desc">Premium mobile massage therapy delivered to your door. Licensed, professional, and fully personalized for your wellness journey.</p>
+        <div class="footer-social">
+          <div class="social-btn" title="Instagram">📷</div>
+          <div class="social-btn" title="Facebook">📘</div>
+          <div class="social-btn" title="WhatsApp">💬</div>
+          <div class="social-btn" title="TikTok">🎵</div>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Quick Links</div>
+        <div class="footer-links">
+          <a href="#about">About</a>
+          <a href="#services">Services &amp; Pricing</a>
+          <a href="#why">Why Choose Us</a>
+          <a href="#booking">Book a Session</a>
+          <a href="#testimonials">Client Reviews</a>
+          <a href="#faq">FAQ</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Contact</div>
+        <div class="footer-contact-item">
+          <span class="footer-contact-icon">📞</span>
+          <span class="footer-contact-text">+1 (555) 000-0000<br><small>Available Wed–Sun</small></span>
+        </div>
+        <div class="footer-contact-item">
+          <span class="footer-contact-icon">✉️</span>
+          <span class="footer-contact-text">youremail@example.com</span>
+        </div>
+        <div class="footer-contact-item">
+          <span class="footer-contact-icon">💬</span>
+          <span class="footer-contact-text">WhatsApp preferred<br>for quick response</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2026 Massage by Ophelia. All rights reserved.</p>
+      <p class="footer-copy">Mobile massage services · Licensed professional</p>
+    </div>
+  </div>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- ========== JAVASCRIPT ========== -->
+<script>
+// ---- STATE ----
+const state = {
+  selectedDate: null,
+  selectedTime: null,
+  currentMonth: new Date().getMonth(),
+  currentYear: new Date().getFullYear()
+};
+
+// Available days: 0=Sun,1=Mon,2=Tue,3=Wed,4=Thu,5=Fri,6=Sat
+const AVAILABLE_DAYS = [3, 4, 5, 6, 0]; // Wed, Thu, Fri, Sat, Sun
+
+const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+
+// ---- NAV ----
+function toggleMenu() {
+  const menu = document.getElementById('mobileMenu');
+  const ham  = document.getElementById('hamburger');
+  menu.classList.toggle('open');
+  ham.classList.toggle('open');
+}
+function scrollToBooking() {
+  document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+}
+
+// ---- CALENDAR ----
+function renderCalendar() {
+  const grid = document.getElementById('calGrid');
+  const label = document.getElementById('calMonthLabel');
+  const today = new Date();
+  today.setHours(0,0,0,0);
+
+  const year  = state.currentYear;
+  const month = state.currentMonth;
+  label.textContent = `${MONTHS[month]} ${year}`;
+
+  const firstDay = new Date(year, month, 1).getDay();
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+  grid.innerHTML = '';
+
+  // Empty cells
+  for (let i = 0; i < firstDay; i++) {
+    const cell = document.createElement('div');
+    cell.className = 'cal-cell empty';
+    grid.appendChild(cell);
+  }
+
+  for (let d = 1; d <= daysInMonth; d++) {
+    const cell  = document.createElement('div');
+    const date  = new Date(year, month, d);
+    const dow   = date.getDay();
+    const isPast = date < today;
+    const isToday = date.getTime() === today.getTime();
+    const isAvail = AVAILABLE_DAYS.includes(dow);
+
+    let cls = 'cal-cell';
+    if (isPast) cls += ' past';
+    else if (!isAvail) cls += ' unavailable';
+    else cls += ' available';
+    if (isToday) cls += ' today';
+
+    const dateStr = `${MONTHS[month]} ${d}, ${year}`;
+    if (state.selectedDate === dateStr && !isPast && isAvail) cls += ' selected';
+
+    cell.className = cls;
+    cell.textContent = d;
+
+    if (!isPast && isAvail) {
+      cell.onclick = () => selectDate(dateStr, cell);
+    }
+
+    grid.appendChild(cell);
+  }
+}
+
+function changeMonth(dir) {
+  state.currentMonth += dir;
+  if (state.currentMonth > 11) { state.currentMonth = 0; state.currentYear++; }
+  if (state.currentMonth < 0)  { state.currentMonth = 11; state.currentYear--; }
+  renderCalendar();
+}
+
+function selectDate(dateStr, cell) {
+  state.selectedDate = dateStr;
+  document.getElementById('fDate').value = dateStr;
+  renderCalendar();
+  updateSummary();
+  showToast('Date selected: ' + dateStr);
+}
+
+// ---- TIME ----
+function selectTime(time) {
+  state.selectedTime = time;
+  document.getElementById('fTime').value = time;
+  document.querySelectorAll('.time-slot').forEach(el => {
+    el.classList.toggle('selected', el.textContent.trim() === time);
+  });
+  updateSummary();
+  showToast('Time selected: ' + time);
+}
+
+// ---- SERVICE from card ----
+function selectService(name, price, duration) {
+  const sel = document.getElementById('fService');
+  for (let opt of sel.options) {
+    if (opt.value.startsWith(name + '|')) {
+      sel.value = opt.value;
+      break;
+    }
+  }
+  updateSummary();
+  scrollToBooking();
+  showToast(name + ' selected');
+}
+
+// ---- SUMMARY ----
+function updateSummary() {
+  const svcRaw  = document.getElementById('fService').value;
+  const date    = document.getElementById('fDate').value;
+  const time    = document.getElementById('fTime').value;
+  const address = document.getElementById('fAddress').value;
+  const city    = document.getElementById('fCity').value;
+
+  const summary = document.getElementById('bookingSummary');
+
+  if (!svcRaw) { summary.classList.remove('active'); return; }
+
+  const parts    = svcRaw.split('|');
+  const svcName  = parts[0];
+  const svcPrice = parts[1];
+  const svcDur   = parts[2];
+
+  document.getElementById('sumService').textContent  = svcName || '—';
+  document.getElementById('sumDuration').textContent = svcDur  || '—';
+  document.getElementById('sumDate').textContent     = date    || '—';
+  document.getElementById('sumTime').textContent     = time    || '—';
+  document.getElementById('sumAddress').textContent  = (address && city) ? `${address}, ${city}` : (address || city || '—');
+  document.getElementById('sumTotal').textContent    = svcPrice ? `$${svcPrice}` : '—';
+
+  summary.classList.add('active');
+}
+
+// ---- PAYMENT ----
+function proceedToPayment() {
+  const name    = document.getElementById('fName').value.trim();
+  const phone   = document.getElementById('fPhone').value.trim();
+  const email   = document.getElementById('fEmail').value.trim();
+  const svcRaw  = document.getElementById('fService').value;
+  const address = document.getElementById('fAddress').value.trim();
+  const city    = document.getElementById('fCity').value.trim();
+  const zip     = document.getElementById('fZip').value.trim();
+  const date    = document.getElementById('fDate').value;
+  const time    = document.getElementById('fTime').value;
+
+  if (!name || !phone || !email || !svcRaw || !address || !city || !zip || !date || !time) {
+    showToast('Please fill in all required fields, date & time.');
+    return;
+  }
+
+  const parts    = svcRaw.split('|');
+  const svcName  = parts[0];
+  const svcPrice = parts[1];
+  const svcDur   = parts[2];
+  const fullAddr = `${address}, ${city}, ${zip}`;
+
+  // Populate payment overlay
+  document.getElementById('pName').textContent    = name;
+  document.getElementById('pService').textContent = `${svcName} (${svcDur})`;
+  document.getElementById('pDateTime').textContent = `${date} at ${time}`;
+  document.getElementById('pAddress').textContent = fullAddr;
+  document.getElementById('pTotal').textContent   = `$${svcPrice}`;
+
+  // WhatsApp message
+  const waMsgLines = [
+    `Hi Ophelia, I'd like to confirm my booking and arrange payment.`,
+    ``,
+    `📋 BOOKING DETAILS`,
+    `Name: ${name}`,
+    `Phone: ${phone}`,
+    `Email: ${email}`,
+    `Service: ${svcName} (${svcDur})`,
+    `Date: ${date}`,
+    `Time: ${time}`,
+    `Address: ${fullAddr}`,
+    `Total: $${svcPrice}`,
+    ``,
+    `Please let me know how to send payment. Thank you!`
+  ];
+  const waMsg = encodeURIComponent(waMsgLines.join('\n'));
+  document.getElementById('waBtn').href = `https://wa.me/YOURNUMBER?text=${waMsg}`;
+
+  // Email
+  const emailSubject = encodeURIComponent('Massage Booking Payment — ' + svcName);
+  const emailBody = encodeURIComponent([
+    `Hi Ophelia,`,
+    ``,
+    `I would like to confirm the following booking and arrange payment:`,
+    ``,
+    `CLIENT INFORMATION`,
+    `Name: ${name}`,
+    `Phone: ${phone}`,
+    `Email: ${email}`,
+    ``,
+    `BOOKING DETAILS`,
+    `Service: ${svcName}`,
+    `Duration: ${svcDur}`,
+    `Date: ${date}`,
+    `Time: ${time}`,
+    ``,
+    `LOCATION`,
+    `Address: ${fullAddr}`,
+    ``,
+    `TOTAL DUE: $${svcPrice}`,
+    ``,
+    `Please confirm receipt and advise on payment. Thank you.`
+  ].join('\n'));
+  document.getElementById('emailBtn').href = `mailto:youremail@example.com?subject=${emailSubject}&body=${emailBody}`;
+
+  document.getElementById('paymentPage').classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function openConfirm() {
+  setTimeout(() => {
+    document.getElementById('paymentPage').classList.remove('active');
+    document.getElementById('confirmPage').classList.add('active');
+  }, 300);
+}
+
+function closeOverlay(id) {
+  document.getElementById(id).classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+function closeAllOverlays() {
+  document.querySelectorAll('.overlay-page').forEach(el => el.classList.remove('active'));
+  document.body.style.overflow = '';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ---- FAQ ----
+function toggleFaq(question) {
+  const item = question.parentElement;
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(el => el.classList.remove('open'));
+  if (!isOpen) item.classList.add('open');
+}
+
+// ---- TOAST ----
+function showToast(msg) {
+  const toast = document.getElementById('toast');
+  toast.textContent = msg;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 2800);
+}
+
+// ---- SCROLL REVEAL ----
+function initReveal() {
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+}
+
+// ---- FORM LIVE UPDATE ----
+['fAddress','fCity'].forEach(id => {
+  const el = document.getElementById(id);
+  if (el) el.addEventListener('input', updateSummary);
+});
+document.getElementById('fService').addEventListener('change', updateSummary);
+
+// ---- INIT ----
+document.addEventListener('DOMContentLoaded', () => {
+  renderCalendar();
+  initReveal();
+});
+</script>
+</body>
+</html>
